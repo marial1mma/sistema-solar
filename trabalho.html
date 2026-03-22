@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Sistema Solar - Rotacao Planetaria</title>
+    <link rel="icon" type="image/png" href="sistema.png">
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+</head>
+<body>
+    <a-scene>
+        <a-assets>
+            <img id="ceu" src="milkway.jpg">
+            <img id="sol_mapa" src="sol_Novo.png">
+            <img id="terra_mapa" src="terra.jpg">
+            <img id="lua_mapa" src="moon.png">
+        </a-assets>
+
+        <a-sky src="#ceu"></a-sky>
+
+        <a-sphere 
+            id="Estrela-sol"
+            src="#sol_mapa" 
+            radius="4"
+            position="0 2 0"
+            material="color: #ffffff; shader: flat;" 
+            animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear">
+        </a-sphere>
+
+        <a-entity light="type: point; color: #FFF; intensity: 1.5; distance: 100; castShadow: true;"></a-entity>
+
+       <a-entity position="0 2 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 15000; easing: linear"> 
+            
+            <a-sphere
+                id="planeta-terra"
+                src="#terra_mapa"
+                radius="1"
+                position="10 0 0" 
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+            </a-sphere>
+
+            <a-entity position="10 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 6000; easing: linear">
+                <a-sphere
+                    id="lua"
+                    src="#lua_mapa"
+                    radius="0.3"
+                    position="2 0 0"
+                    animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+                </a-sphere>
+            </a-entity>
+
+        </a-entity>
+
+        <a-entity camera look-controls position="0 10 20" rotation="-20 0 0"></a-entity>
+        
+    </a-scene>
+</body>
+</html>
